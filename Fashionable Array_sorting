@@ -1,0 +1,42 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() 
+{
+    int n;
+    cin>>n;
+    while(n--){
+        int a;cin>>a;
+        vector<int> v;
+        for(int i=0;i<a;i++){
+            int j;
+            cin>>j;
+            v.push_back(j);
+        }
+        sort(v.begin(),v.end());
+        int m=a;
+        int n=a;
+        int f=a-1;
+        int count1=0;int count2=0;
+        while(m--){
+            if((v[0]+v[f])%2!=0){
+                f--;
+                count1++;
+            }
+            else {
+                break;
+            }
+        }
+        int j=0;
+        while(n--){
+            if((v[j]+v[a-1])%2!=0){
+                j++;
+                count2++;
+            }
+            else {
+                break;
+            }
+        }
+        cout<<min(count1,count2)<<endl;
+    }
+}
