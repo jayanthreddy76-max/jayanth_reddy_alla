@@ -1,34 +1,43 @@
 #include <bits/stdc++.h>
 using namespace std;
-
-int dx[4]={1, -1, 1, -1};
-int dy[4]={1, -1, -1, 1};
-
-int main() {
-    int n;
-    cin>>n;
-    while(n--){
-        int a,b;
-        cin>>a>>b;
-        int xk,yk;
-        cin>>xk>>yk;
-        int xq,yq;
-        cin>>xq>>yq;
-        set<pair<int>> sk,sq;
-        for(int i=0;i<4;i++){
-            sk.insert( (xk + dx[i]*a), (yk + dy[i]*b));
-            sk.insert( (xk + dx[i]*b), (yk + dy[i]*a));
-
-            sq.insert( (xq + dx[i]*a), (yq + dy[i]*b));
-            sq.insert( (xq + dx[i]*b), (yq + dy[i]*a));
+#define ll long long int
+ll count=0,count1=0,count2=0,count3=0,sum=0,ans=0,sum1=0,sum2=0,ans1=0,ans2=0;
+int main(){
+    ll t;
+    cin>>t;
+    while(t--){
+        ll n;
+        cin>>n;
+        vector<ll> vec;
+        vector<pair<ll,ll>> v;
+        for (ll i = 0; i < n; i++)
+        {
+            ll j;
+            cin>>j;
+            vec.push_back(j);
+            v.push_back({j,i+1});
         }
-        int count=0;
-        for(auto x:sk){
-            for(auto y:sq){
-                if(x.first == y.first && x.second == y.second)
-                count++;
-            }
+        sort(v.begin(),v.end());
+        vector<ll> pre(n);
+        pre[0]=vec[0];
+        for(ll i=1;i<n;i++){
+            pre[i]=pre[i-1]+vec[i];
         }
-        cout<<count<<endl;
+        // reverse(v.begin(),v.end());
+        ll d=n-1;
+        while(d>0 && v[d].first<=pre[d-1]){
+            d--;
+        }
+        vector<ll> a;
+        for(ll i=d;i<n;i++){
+            a.push_back(v[i].second);
+        } 
+        sort(a.begin(),a.end());
+        ll s=a.size();
+        cout<<s<<endl;
+        for(ll i=0;i<s;i++){
+            cout<<a[i]<<" ";
+        }
+        cout<<endl;
     }
 }
