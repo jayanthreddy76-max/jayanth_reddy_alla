@@ -1,0 +1,48 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+#define ll long long int 
+
+bool check(ll n, ll mid, map<ll,ll> ma){
+    ll count=0;
+    for(auto &[x,y]:ma){
+        count+=y/mid;
+    }
+    if(count>=n)
+    return true;
+    return false;
+}
+
+ll bs(ll n, ll m, map<ll,ll> ma){
+    ll l=0;ll r=1e9;
+    while(l<r){
+        ll mid=l+(r-l) / 2;
+        if(!check(n,mid,ma))
+        r=mid;
+        else
+        l=mid+1;
+    }
+
+    return l-1;
+}
+
+int main()
+{
+    ll n,m;
+    cin>>n>>m;
+    vector<ll> v(m);
+    for(ll i=0;i<m;i++){
+        cin>>v[i];
+    }
+    sort(v.begin(),v.end());
+    map<ll ,ll > ma;
+    for(ll i=0;i<m;i++){
+        ma[v[i]]++;
+    }
+    if(n>m){
+        cout<<"0"<<endl;
+    }
+    else{
+        cout<<bs(n,m,ma)<<endl;
+    }
+}

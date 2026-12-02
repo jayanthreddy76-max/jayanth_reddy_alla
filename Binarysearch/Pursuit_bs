@@ -1,0 +1,53 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+bool check (ll mid, vector<ll> preA, vector<ll> preB, ll a){
+    ll k=(mid+a-(mid+a)/4);
+    ll SA=(min(a,mid)*100)+preA[max(0ll,k-mid)];
+    ll SB=preB[min(a,k)];
+
+    return (SA>=SB);
+}
+
+ll bs(vector<ll> preA, vector<ll> preB, ll a){
+   ll l=0,r=2e9;
+   while(l<r){
+        ll mid=l+(r-l)/2;
+
+        if(check(mid,preA,preB,a)){
+            r=mid;
+        }
+        else{
+            l=mid+1;
+        }
+   }
+   return l;
+}
+
+int main(){
+    ll n;
+    cin>>n;
+    while(n--)
+    {
+        ll a;
+        cin>>a;
+        vector<ll> v1(a),v2(a);
+        for (ll i=0;i<a;i++) {
+            cin>>v1[i];
+        }
+        for (ll i=0;i<a;i++) {
+            cin>>v2[i];
+        }
+        vector<ll> preA(a+1),preB(a+1);
+        sort(v1.begin(), v1.end() , greater<int> ());
+        sort(v2.begin(), v2.end() , greater<int> ());
+        preA[0]=0;
+        preB[0]=0;
+        for(ll i=0;i<a;i++) {
+            preA[i+1]=preA[i]+v1[i];
+            preB[i+1]=preB[i]+v2[i];
+        }
+        cout<<bs(preA,preB,a)<<endl;
+    }
+}
