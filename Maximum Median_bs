@@ -1,0 +1,34 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+bool check(vector<ll> v, ll n, ll m, ll mid){
+    ll count=0;
+    for(ll i=n/2;i<n;i++){
+        if(v[i]<mid)
+            count+=mid-v[i];
+    }
+    return count<=m;
+}
+ll bs(ll n, ll m, vector<ll> v){
+    ll l=0,r=m+v[n-1]+1;
+    while(l<r){
+        ll mid=l+(r-l)/2;
+        if(!check(v,n,m,mid))
+        r=mid;
+        else
+        l=mid+1;
+    }
+    return l-1;
+}
+int main(){
+    ll n;
+    cin>>n;
+    ll m;
+    cin>>m;
+    vector<ll> v(n);
+    for(ll i=0;i<n;i++){
+        cin>>v[i];
+    }
+    sort(v.begin(),v.end());
+    cout<<bs(n,m,v);
+}
