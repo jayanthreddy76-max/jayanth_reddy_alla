@@ -3,8 +3,6 @@ using namespace std;
 
 int main() 
 {
-    // string s1,s2,s3,s4,s5;
-    // cin>>s1>>s2>>s3>>s4>>s5;
     char x[5][5];
     for(int i=0;i<5;i++){
         for(int j=0;j<5;j++){
@@ -47,7 +45,6 @@ int main()
         }
     }
     sum=5-sum;
-    // cout<<min({count,ans,sum});
     int c1=0,c2=0,c3=0,c4=0,c5=0;
     for(int i=0;i<5;i++){
         for(int j=0;j<5;j++){

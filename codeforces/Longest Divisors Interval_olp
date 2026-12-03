@@ -1,0 +1,17 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() 
+{
+    long long int n;
+    cin>>n;
+    while(n--){
+        long long int a;
+        cin>>a;
+        long long int count=1;
+        while(a%count==0){
+            count++;
+        }
+        cout<<count-1<<endl;
+    }
+}
