@@ -1,0 +1,61 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+bool check(ll mid, vector<ll> v, ll a, ll b, ll c){
+    ll cycle=mid+1;
+    ll ful_cycle=c/cycle;
+    ll rem_cycle=c%cycle;
+
+    ll sum_cycle=0;
+    for(ll i=0;i<min(a,cycle);i++){
+        sum_cycle+=v[i];
+    }
+    ll sum_rem=0;
+    for(ll i=0;i<min(a,rem_cycle);i++){
+        sum_rem+=v[i];
+    }
+    ll total=ful_cycle*sum_cycle+sum_rem;
+    return total<b;
+}
+
+ll bs(vector<ll> v, ll a, ll b, ll c){
+    ll l=0,r=c;
+    while(l<r){
+        ll mid=l+(r-l)/2;
+        if(check(mid+1,v,a,b,c)){
+            r=mid;
+        }
+        else{
+            l=mid+1;
+        }
+    }
+    return l;
+}
+
+int main(){
+    ll t;
+    cin>>t;
+    while(t--){
+        ll a,b,c;
+        cin>>a>>b>>c;
+        vector<ll> v(a);
+        for(ll i=0;i<a;i++){
+            cin>>v[i];
+        }
+        ll count=0;
+        sort(v.begin(),v.end(),greater<int>());
+        for(int i=0;i<min(a,c);i++){
+            count+=v[i];
+        }
+        if(v[0]*c<b){
+            cout<<"Impossible"<<endl;
+            continue;
+        }
+        if(count>=b){
+            cout<<"Infinity"<<endl;
+            continue;
+        }
+        cout<<bs(v,a,b,c)<<endl;
+    }
+}

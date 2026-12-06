@@ -12,7 +12,8 @@ bool check(int mid, vector<int> v, int a, int b, int c){
         sum_cycle+=v[i];
     }
     int sum_rem=0;
-    for(int i=0;i<min(n,rem_cycle);i++){
+    int mn=min(a,rem_cycle);
+    for(int i=0;i<mn;i++){
         sum_rem+=v[i];
     }
     int total=ful_cycle*sum_cycle+sum_rem;
