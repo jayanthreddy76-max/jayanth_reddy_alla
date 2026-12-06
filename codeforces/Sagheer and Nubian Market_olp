@@ -1,0 +1,52 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+ll sum=0;
+bool check(ll mid, vector<ll> &v, ll b){
+    if(mid==v.size()+1) return false;
+    vector<ll> s;
+    for(ll i=0;i<v.size();i++){
+        s.push_back(v[i]+mid*(i+1));
+    }
+    sort(s.begin(),s.end());
+    ll sum=0;
+    for(int i=0;i<mid;i++)sum+=s[i];
+    // vector<ll> vec(v.size());
+    return sum>b;
+}
+
+ll bs(vector<ll> &v, ll b){
+    ll l=0;ll r=v.size()+1;
+    while(l<r){
+        ll mid=l+(r-l)/2;
+        if(check(mid,v,b)){
+            r=mid;
+        }
+        else{
+            l=mid+1;
+        }
+    }
+    return l-1;
+}
+
+int main()
+{
+    ll a,b;
+    cin>>a>>b;
+    vector<ll> v(a);
+    for(ll i=0;i<a;i++){
+        cin>>v[i];
+    }
+
+    ll mid = bs(v , b);
+    vector<ll> s;
+    for(ll i=0;i<v.size();i++){
+        s.push_back(v[i]+mid*(i+1));
+    }
+    sort(s.begin(),s.end());
+    ll sum=0;
+    for(int i=0;i<mid;i++)sum+=s[i];
+    
+    cout << mid << " " << sum << endl;
+}
