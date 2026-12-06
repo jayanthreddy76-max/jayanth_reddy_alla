@@ -1,0 +1,12 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() 
+{
+    float n,m;
+    cin>>n>>m;
+    if((n*2.54)>m)
+    cout<<"A"<<endl;
+    else
+    cout<<"B"<<endl;
+}
