@@ -1,0 +1,42 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+ll check(vector<ll> v, ll x){
+    ll i=0,j=v.size()-1;
+    while(i<j){
+        if(v[i]==x)
+        i++;
+        else if(v[j]==x)
+        j--;
+        else if(v[i]!=v[j])
+        return false;
+        else{
+            i++;
+            j--;
+        }
+    }
+    return true;
+}
+
+int main()
+{
+    ll n;
+    cin>>n;
+    while(n--){
+        ll t;
+        cin>>t;
+        vector<ll> v(t);
+        for(ll i=0;i<t;i++){
+            cin>>v[i];
+        }
+        ll i=0,j=t-1;
+        while(i<j && v[i]==v[j]){
+            i++;j--;
+        }
+        if(i>=j||check(v,v[i])||check(v,v[j]))
+        cout<<"YES\n";
+        else{
+            cout<<"NO\n";
+        }
+    }
+}
