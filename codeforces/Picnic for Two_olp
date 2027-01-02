@@ -1,0 +1,31 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+int main() 
+{
+    ll t;
+    cin >> t;
+    while(t--){
+        ll l , a , b;
+        cin >> l >> a >> b;
+        vector<ll> v1(l , 0) , v2(l , 0);
+        ll x = 0;
+        while(v1[x] == 0) {
+            v1[x] = 1;
+            x += a;
+            x %= l;
+        }
+        x = 0;
+        while(v2[x] == 0) {
+            v2[x] = 1;
+            x += b;
+            x %= l;
+
+        }
+        ll ans = 0;
+        for (int i = 0; i < l; i++) {
+            if(v1[i] && v2[i]) ans++;
+        }
+        cout << ans << endl;
+    }
+}

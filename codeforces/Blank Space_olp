@@ -1,0 +1,27 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() 
+{
+    int n;
+    cin>>n;
+    while(n--){
+        int a;
+        cin>>a;
+        vector<int> v(a);
+        for(int i=0;i<a;i++){
+            cin>>v[i];
+        }
+        int count=0;
+        int sum=0;
+        for(int i=0;i<a;i++){
+            if(v[i]==0){
+            count++;
+            sum=(max(count,sum));
+            }
+            else
+            count=0;
+        }
+        cout<<sum<<endl;
+    }
+}

@@ -1,0 +1,27 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin>>n;
+    while(n--){
+        int a,b;
+        cin>>a>>b;
+        vector<int> v;
+        for(int i=0;i<a;i++){
+            int j;
+            cin>>j;
+            v.push_back(j);
+        }
+        int count=0;
+        for(int i=0;i<a;i++){
+            if(v[i]<=b)
+            count++;
+        }
+        sort(v.begin(),v.end());
+        if(v[0]+v[1]<=b || count==a)
+        cout<<"YES"<<endl;
+        else 
+        cout<<"NO"<<endl;
+    }
+}

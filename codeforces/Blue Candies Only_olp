@@ -1,0 +1,25 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int n;
+    cin>>n;
+    while(n--){
+        int a;
+        cin>>a;
+        string s;
+        cin>>s;
+        string sa;
+        for(int i=0;i<a;i++){
+            if(s[i]=='R' && s[i+1]=='R'){
+                sa.push_back('B');
+                s[i]=0;
+                s[i+1]=0;
+            }
+            else if(s[i]=='B')
+            sa.push_back('B');
+        }
+        cout<<sa.size()<<endl;
+    }
+}

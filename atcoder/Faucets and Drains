@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() 
+{
+    int n , k;
+    cin >> n >> k;
+    vector<vector <char>> v(n , vector<char>(k));
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < k; j++) {
+            cin >> v[i][j];
+        }
+    }
+    for (int i = 0; i < n; i++) {
+        int countx = 0;
+        for (int j = 0; j < k; j++) {
+            if(v[i][j] == 'x') countx++;
+        }
+        if(countx == k) cout << "Faucet " << i+1 << endl;
+    }
+     for (int i = 0; i < k; i++) {
+        int counto = 0;
+        for (int j = 0; j < n; j++) {
+            if(v[j][i] == 'x') counto++;
+        }
+        if(counto == n) cout << "Drain " << i+1 << endl;
+    }
+}

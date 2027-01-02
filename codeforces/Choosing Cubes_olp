@@ -1,0 +1,45 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin>>n;
+    while(n--){
+        int a,b,c;
+        cin>>a>>b>>c;
+        vector<int> v,v1,v2;
+        for(int i=0;i<a;i++){
+            int j;
+            cin>>j;
+            v.push_back(j);
+        }
+        int fav=v[b-1];
+        sort(v.begin(),v.end());
+        for(int i=v.size()-1;i>=0;i--){
+            v1.push_back(v[i]);
+        }
+        for(int i=c;i<v1.size();i++){
+            v2.push_back(v1[i]);
+        }
+        vector<int> vec;
+        for(int i=0;i<c;i++){
+            vec.push_back(v1[i]);
+        }
+        int dub=0;
+        int count=0;
+        for(int i=0;i<c;i++){
+            if(fav==vec[i])
+            count++;
+        }
+        for (int i = 0; i < v2.size(); i++) {
+            if(fav==v2[i])
+            dub++;
+        }
+        if(count>0 && dub>0)
+        cout<<"MAYBE"<<endl;
+        else if(count==1 || dub==0)
+        cout<<"yes"<<endl;
+        else if(count==0)
+        cout<<"no"<<endl;
+    }
+}

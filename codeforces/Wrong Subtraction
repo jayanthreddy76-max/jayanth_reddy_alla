@@ -1,0 +1,17 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int m;
+    cin>>m;
+    int n;
+    cin>>n;
+    while(n--){
+        if(m%10==0)
+        m=m/10;
+        else
+        m--;
+    }
+    cout<<m;
+}

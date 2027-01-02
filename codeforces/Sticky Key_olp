@@ -1,0 +1,27 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int n;
+    cin>>n;
+    while(n--){
+        int a;
+        cin>>a;
+        string s;
+        cin>>s;
+        int c=1,count=0;
+        s.push_back(0);
+        for(int i=1;i<s.size();i++){
+            if(s[i]==s[i-1]){
+                c++;
+            }
+            else{
+                if(c>1)
+                count++;
+                c=1;
+            }
+        }
+        cout<<count<<endl;
+    }
+}Keys and Lockers

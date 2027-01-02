@@ -1,0 +1,18 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() 
+{
+    int n;
+    cin>>n;
+    while(n--){
+        int a;
+        cin>>a;
+        int count=0;
+        while(a>=10){
+            a=a/10;
+            count++;
+        }
+        cout<<a+count*9<<endl;
+    }
+}

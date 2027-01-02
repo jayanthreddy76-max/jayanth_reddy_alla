@@ -1,0 +1,31 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+int main()
+{
+    ll n;
+    cin>>n;
+    while(n--){
+        ll a,b,c;
+        cin>>a>>b>>c;
+        vector<ll> v(a);
+        for (ll i = 0; i < a; i++) {
+            cin>>v[i];
+        }
+        ll count=0;
+        ll sum=0;
+        v.push_back(c+1);
+        for (ll i = 0; i < v.size(); i++) {
+            if(v[i]<=c)
+                count++;
+            else{
+                if(count>=b){
+                    count=count-b+1;
+                    sum+=(count*(count+1))/2;
+                }
+                count = 0;
+            }
+        }
+        cout<<sum<<endl;
+    }
+}

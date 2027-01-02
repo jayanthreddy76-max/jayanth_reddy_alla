@@ -1,0 +1,28 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() 
+{
+    int n;
+    cin>>n;
+    while(n--){
+        int a;
+        cin>>a;
+        vector<int> v(a);
+        for(int i=0;i<a;i++){
+            cin>>v[i];
+        }
+        if(a%2==0){
+            cout<<2<<endl;
+            cout<<1<<" "<<a<<endl;
+            cout<<1<<" "<<a<<endl;
+        }
+        else{
+            cout<<4<<endl;
+            cout<<1<<" "<<2<<endl;
+            cout<<1<<" "<<2<<endl;
+            cout<<2<<" "<<a<<endl;
+            cout<<2<<" "<<a<<endl;
+        }
+    }
+}

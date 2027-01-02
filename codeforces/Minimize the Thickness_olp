@@ -1,0 +1,42 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int n;
+    cin>>n;
+    while(n--){
+        int a;
+        cin>>a;
+        vector<int> v(a);
+        for(int i=0;i<a;i++){
+            cin>>v[i];
+        }
+        int ans=INT_MAX;
+        int target=0;
+        for(int i=0;i<a;i++){
+            target+=v[i];
+            int max_length=i+1;
+            int cur_length=0;
+            int cur_target=0;
+            bool ok=true;
+            for(int j=i+1;j<a;j++){
+                cur_target+=v[j];
+                cur_length++;
+                if(cur_target==target){
+                    max_length=max(max_length,cur_length);
+                    cur_length=0;
+                    cur_target=0;
+                }
+                else if(cur_target>target){
+                    ok=false;
+                    break;
+                }
+            }
+            if(ok&&cur_length==0){
+                ans=min(max_length,ans);
+            }
+        }
+        cout<<ans<<endl;
+    }
+}

@@ -1,0 +1,26 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin>>n;
+    while(n--){
+        int a;
+        cin>>a;
+        set<int> s;
+        for(int i=0;i<a;i++){
+            int x;
+            cin>>x;
+            s.insert(x);
+        }
+        bool ans=true;
+        int next=*s.begin();
+        for(int x:s){
+            if(x!=next)
+            ans=false;
+            next=x+1;
+        }
+        if(ans==true)cout<<"YES"<<endl;
+        else cout<<"NO"<<endl;
+    }
+}

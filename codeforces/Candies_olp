@@ -1,0 +1,42 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+
+bool check(ll mid, ll n){
+    ll c=n;
+    ll v=0;
+    ll p=0;
+    while(n>10 && n>0){
+        n-=mid;
+        v+=mid;
+        if(n>=10){
+            p=n/10;
+            n-=p;
+        }
+    }
+    v+=n;
+    return (v*2>=c);
+}
+
+ll bs(ll n){
+    ll l=0;
+    ll r=n;
+    while(l<r){
+        ll mid=l+(r-l)/2;
+        if(check(mid,n))
+        r=mid;
+        else
+        l=mid+1;
+    }
+    return l;
+}
+
+int main()
+{
+    ll n;
+    cin>>n;
+    if(bs(n)==0)
+    cout<<"1";
+    else
+    cout<<bs(n);
+}

@@ -1,0 +1,25 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+int main() 
+{
+    ll n;
+    cin>>n;
+    while(n--){
+        ll a;
+        cin>>a;
+        vector<ll> v(a+1);
+        for(ll i=0;i<a;i++){
+            ll j;
+            cin>>j;
+            v[j]=i+1;
+        }
+        ll count=0;
+        ll sum=1;
+        for(ll i=a;i>=1;i--){
+            count+=abs(sum-v[i]);
+            sum=v[i];
+        }
+        cout<<count<<endl;
+    }
+}
